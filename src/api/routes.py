@@ -166,10 +166,9 @@ async def get_message_and_annotations(event: Message | ResponseOutputMessage) ->
 @router.get("/", response_class=HTMLResponse)
 async def index(request: Request, _ = auth_dependency):
     return templates.TemplateResponse(
-        "index.html", 
-        {
-            "request": request,
-        }
+        request,
+        "index.html",
+        {}
     )
 
 async def save_user_message_created_at(openai_client: AsyncOpenAI, conversation: Conversation,  input_created_at: float):
