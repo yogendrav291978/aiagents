@@ -12,9 +12,9 @@ env_file = os.path.abspath(os.path.join(os.path.dirname(__file__), "../src/.env"
 load_dotenv(env_file)
 
 def retrieve_agent(project_client: AIProjectClient):
-    agent_id = os.environ.get("AZURE_EXISTING_AGENT_ID", "")
-    agent_name =  os.environ.get("AZURE_AI_AGENT_NAME", "")
-    agent_version = ""
+    agent_id = os.environ.get("AZURE_EXISTING_AGENT_ID", "49950996-5602-42e7-bf76-70a6f763f5e5")
+    agent_name =  os.environ.get("AZURE_AI_AGENT_NAME", "agent-template-assistant")
+    agent_version = "Latest (Version 1)"
 
     if not agent_name and (not agent_id or ":" not in agent_id):
         raise ValueError("Please set AZURE_EXISTING_AGENT_ID environment variable in the format 'agent_name:agent_version'.")
@@ -37,13 +37,15 @@ def retrieve_agent(project_client: AIProjectClient):
     return agent
 
 def retrieve_endpoint():
-    endpoint = os.environ.get("AZURE_EXISTING_AIPROJECT_ENDPOINT", "")
+    endpoint = os.environ.get("AZURE_EXISTING_AIPROJECT_ENDPOINT", "https://aoai-hf3d3hpkhwpfk.services.ai.azure.com/api/projects/proj-hf3d3hpkhwpfk")
     if not endpoint:
         raise ValueError("Please set AZURE_EXISTING_AIPROJECT_ENDPOINT environment variable.")
+    if not endpoint.lower().startswith("https://"):
+        raise ValueError("AZURE_EXISTING_AIPROJECT_ENDPOINT must start with 'https://' (bearer token auth is not allowed over http).")
     return endpoint
 
 def retrieve_model_deployment():
-    deployment = os.environ.get("AZURE_AI_AGENT_DEPLOYMENT_NAME", "")
+    deployment = os.environ.get("AZURE_AI_AGENT_DEPLOYMENT_NAME", "gpt-5-mini")
     if not deployment:
         raise ValueError("Please set AZURE_AI_AGENT_DEPLOYMENT_NAME environment variable.")
     return deployment
